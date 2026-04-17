@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Hetal ❤️ Sai</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(270deg, #ff758c, #ff7eb3, #6a11cb);
+    background-size: 600% 600%;
+    animation: gradient 10s ease infinite;
+    color: white;
+    text-align: center;
+    overflow: hidden;
+}
+
+@keyframes gradient {
+    0% {background-position: 0%}
+    50% {background-position: 100%}
+    100% {background-position: 0%}
+}
+
+.container { padding: 40px; }
+.hidden { display: none; }
+
+h1 { font-size: 3em; text-shadow: 0 0 20px pink; }
+
+button {
+    padding: 12px 25px;
+    border: none;
+    background: white;
+    color: #ff4d6d;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 1em;
+    margin: 10px;
+}
+
+/* CHAT */
+.chat { max-width: 500px; margin: auto; text-align: left; }
+.msg {
+    padding: 10px;
+    margin: 10px;
+    border-radius: 15px;
+    max-width: 70%;
+}
+.left { background: rgba(255,255,255,0.2); }
+.right { background: #ff4d6d; margin-left: auto; }
+
+/* HEARTS */
+.heart {
+    position: fixed;
+    bottom: -10px;
+    animation: float 5s linear infinite;
+}
+@keyframes float {
+    to { transform: translateY(-100vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio autoplay loop>
+    <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PAGE 1 -->
+<div class="container" id="p1">
+    <h1>Happy Birthday Hetal ❤️</h1>
+    <p>From Sai — your headache 😏💖</p>
+    <button onclick="next(1,2)">Start 😎</button>
+</div>
+
+<!-- PAGE 2 CHAT -->
+<div class="container hidden" id="p2">
+    <h1>💬 Our Story</h1>
+    <div class="chat" id="chat"></div>
+    <button onclick="next(2,3)">Continue</button>
+</div>
+
+<!-- PAGE 3 LETTER -->
+<div class="container hidden" id="p3">
+    <h1>💌 A Letter</h1>
+    <p id="typing"></p>
+    <button onclick="next(3,4)">Get Your Gift 🎁</button>
+</div>
+
+<!-- PAGE 4 TROLL LOADING -->
+<div class="container hidden" id="p4">
+    <h1>🎁 Preparing Your Gift...</h1>
+    <p id="trollLoading"></p>
+</div>
+
+<!-- PAGE 5 GIFT -->
+<div class="container hidden" id="p5">
+    <h1>🎁 Choose Your Gift 😏</h1>
+    <p>Pick one... but choose wisely 👀</p>
+
+    <button onclick="fakeGift('chocolate')">🍫 Chocolate</button><br>
+    <button onclick="fakeGift('phone')">📱 New Phone</button><br>
+    <button onclick="fakeGift('trip')">✈️ Goa Trip</button><br>
+    <button onclick="fakeGift('me')">❤️ Me</button>
+
+    <p id="response" style="margin-top:20px;"></p>
+</div>
+
+<!-- PAGE 6 TROLL QUESTION -->
+<div class="container hidden" id="p6">
+    <h1>Wait… one important question 😏</h1>
+    <p>Do you love Sai? ❤️</p>
+
+    <button id="yesBtn" onmouseover="moveYes()">YES 😍</button>
+    <button onclick="clickedNo()">NO 😏</button>
+
+    <p id="trollMsg"></p>
+</div>
+
+<!-- PAGE 7 LOADING -->
+<div class="container hidden" id="p7">
+    <h1>Processing… ⏳</h1>
+    <p id="loading"></p>
+</div>
+
+<!-- PAGE 8 FINAL -->
+<div class="container hidden" id="p8">
+    <h1>😂 Got You ❤️</h1>
+    <p>
+        You tried everything… but truth is 😏  
+        <br><br>
+        You love me ❤️  
+        <br><br>
+        These 3+ years with you are my best memory.  
+        I don’t need anything else…  
+        <br><br>
+        I just need YOU 💖  
+    </p>
+
+    <h2>Happy Birthday Hetal 🎂❤️</h2>
+</div>
+
+<script>
+
+/* PAGE SWITCH */
+function next(a,b){
+    document.getElementById("p"+a).classList.add("hidden");
+    document.getElementById("p"+b).classList.remove("hidden");
+
+    if(b===2) chat();
+    if(b===3) type();
+    if(b===4) startTrollLoading();
+}
+
+/* CHAT */
+let msgs=[
+    {text:"Hey Hetal 💖", side:"left"},
+    {text:"What now? 😒", side:"right"},
+    {text:"Still stuck with me after 3+ years 😏", side:"left"},
+    {text:"Sadly yes 😂", side:"right"},
+    {text:"Best decision ever 😎", side:"left"}
+];
+let i=0;
+function chat(){
+    function show(){
+        if(i<msgs.length){
+            let d=document.createElement("div");
+            d.className="msg "+msgs[i].side;
+            d.innerText=msgs[i].text;
+            document.getElementById("chat").appendChild(d);
+            i++;
+            setTimeout(show,1000);
+        }
+    }
+    show();
+}
+
+/* TYPING */
+let txt="Hetal… you are my happiness, my peace and yes… my biggest headache 😏❤️ but I wouldn’t change anything.";
+let j=0;
+function type(){
+    function t(){
+        if(j<txt.length){
+            document.getElementById("typing").innerHTML+=txt.charAt(j);
+            j++;
+            setTimeout(t,40);
+        }
+    }
+    t();
+}
+
+/* TROLL LOADING */
+function startTrollLoading(){
+    let list = [
+        "🔍 Scanning Hetal’s brain...",
+        "🤔 Checking attitude level...",
+        "📊 Attitude level: 99% 😏",
+        "💖 Cute level: 1000% (danger zone)",
+        "⚠️ Warning: Too much drama detected 😂",
+        "🧠 Verifying if she deserves Sai...",
+        "❌ Result: She got lucky 😎",
+        "💘 Updating status: Sai’s girlfriend ✔️",
+        "🎁 Preparing special gift..."
+    ];
+
+    let k = 0;
+
+    function show(){
+        if(k < list.length){
+            document.getElementById("trollLoading").innerHTML = list[k];
+            k++;
+            setTimeout(show, 1300);
+        } else {
+            setTimeout(()=>{ next(4,5); },1000);
+        }
+    }
+    show();
+}
+
+/* FUN GIFT */
+function fakeGift(choice){
+    let res = document.getElementById("response");
+
+    let choco = [
+        "🍫 Already eaten 😭",
+        "🍫 I saved it… then ate it 😂",
+        "🍫 You should’ve come faster 😏"
+    ];
+
+    let phone = [
+        "📱 Budget = 0 😭",
+        "📱 Maybe next year 😂",
+        "📱 Use mine… oh wait 😎"
+    ];
+
+    let trip = [
+        "✈️ Goa bhi pending hai 😏",
+        "✈️ Petrol ke paise de 😂",
+        "✈️ Walking trip chalega? 🚶‍♂️"
+    ];
+
+    function random(arr){
+        return arr[Math.floor(Math.random()*arr.length)];
+    }
+
+    if(choice==="chocolate") res.innerHTML = random(choco);
+    else if(choice==="phone") res.innerHTML = random(phone);
+    else if(choice==="trip") res.innerHTML = random(trip);
+    else if(choice==="me"){
+        res.innerHTML = "❤️ Finally… brain started working 😏 unlocking...";
+        setTimeout(()=>{ next(5,6); },2000);
+    }
+}
+
+/* RUN YES */
+function moveYes(){
+    let btn=document.getElementById("yesBtn");
+    btn.style.position="absolute";
+    btn.style.top=Math.random()*80+"%";
+    btn.style.left=Math.random()*80+"%";
+}
+
+/* NO CLICK */
+function clickedNo(){
+    let msg=document.getElementById("trollMsg");
+
+    msg.innerHTML="😳 You said NO??";
+    setTimeout(()=>{ msg.innerHTML="⚠️ Wrong answer!"; },1500);
+    setTimeout(()=>{ msg.innerHTML="😏 Fixing your brain..."; },3000);
+
+    setTimeout(()=>{ next(6,7); load(); },4500);
+}
+
+/* LOADING */
+function load(){
+    let text="Converting NO to YES ❤️";
+    let i=0;
+
+    function t(){
+        if(i<text.length){
+            document.getElementById("loading").innerHTML+=text.charAt(i);
+            i++;
+            setTimeout(t,50);
+        } else {
+            setTimeout(()=>{ next(7,8); },1000);
+        }
+    }
+    t();
+}
+
+/* HEARTS */
+setInterval(()=>{
+    let h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="❤️";
+    h.style.left=Math.random()*100+"vw";
+    h.style.fontSize=(10+Math.random()*20)+"px";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),5000);
+},300);
+
+</script>
+
+</body>
+</html>
